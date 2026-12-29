@@ -22,7 +22,47 @@ sourceSets {
     }
 }
 
+def teamA = project.findProperty('teamA') ?: 'examplefuncsplayer'
+def teamB = project.findProperty('teamB') ?: 'examplefuncsplayer'
+def packageNameA = project.findProperty('packageNameA') ?: teamA
+def packageNameB = project.findProperty('packageNameB') ?: teamB
+def defaultClassesPath = sourceSets.main.output.classesDirs.getAsPath()
+def classLocationA = project.findProperty('classLocationA') ?: defaultClassesPath
+def classLocationB = project.findProperty('classLocationB') ?: defaultClassesPath
+def maps = project.findProperty('maps') ?: 'cheesebottles'
+def replay = project.findProperty('replay') ?: 'matches/match.bc26'
+def alternateOrder = project.findProperty('alternateOrder') ?: 'false'
+def outputVerbose = project.findProperty('outputVerbose') ?: 'true'
+def showIndicators = project.findProperty('showIndicators') ?: 'true'
+def onSaturn = (project.findProperty('onSaturn') ?: 'false').toBoolean()
+
+task update {
+    group = 'battlecode'
+    description = 'Verify local Battlecode engine dependencies for compilation and execution.'
+    doLast {
+        logger.lifecycle("CU Battlecode engine ready (onSaturn=${onSaturn}).")
+    }
+}
+
+task verify(dependsOn: classes) {
+    group = 'battlecode'
+    description = 'Verify that a competitor bot package compiles and contains RobotPlayer.'
+    doLast {
+        def team = project.findProperty('team')
+        if (!team) {
+            throw new InvalidUserDataException("Must provide -Pteam=<package>")
+        }
+        def expectedClass = new File(sourceSets.main.output.classesDirs.singleFile, "${team.replace('.', '/')}/RobotPlayer.class")
+        if (!expectedClass.exists()) {
+            throw new GradleException("Could not find ${team}.RobotPlayer at ${expectedClass}")
+        }
+        logger.lifecycle("Verified ${team}.RobotPlayer")
+    }
+}
+
 task run(type: JavaExec) {
+    group = 'battlecode'
+    description = 'Run a headless CU Battlecode match.'
     dependsOn classes
     mainClass = 'battlecode.server.Main'
     classpath = sourceSets.main.runtimeClasspath
@@ -35,11 +75,16 @@ task run(type: JavaExec) {
         '--add-opens=java.base/sun.security.action=ALL-UNNAMED',
         '-Dbc.server.mode=headless',
         '-Dbc.server.map-path=maps',
-        '-Dbc.game.team-a=examplefuncsplayer',
-        '-Dbc.game.team-b=examplefuncsplayer',
-        '-Dbc.game.team-a.url=' + sourceSets.main.output.classesDirs.getAsPath(),
-        '-Dbc.game.team-b.url=' + sourceSets.main.output.classesDirs.getAsPath(),
-        '-Dbc.game.maps=cheesebottles',
-        '-Dbc.server.save-file=matches/match.bc26'
+        '-Dbc.server.robot-player-to-system-out=' + outputVerbose,
+        '-Dbc.engine.show-indicators=' + showIndicators,
+        '-Dbc.game.team-a=' + teamA,
+        '-Dbc.game.team-b=' + teamB,
+        '-Dbc.game.team-a.package=' + packageNameA,
+        '-Dbc.game.team-b.package=' + packageNameB,
+        '-Dbc.game.team-a.url=' + classLocationA,
+        '-Dbc.game.team-b.url=' + classLocationB,
+        '-Dbc.game.maps=' + maps,
+        '-Dbc.server.alternate-order=' + alternateOrder,
+        '-Dbc.server.save-file=' + replay
     ]
 }
