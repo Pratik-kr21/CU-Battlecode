@@ -3,10 +3,10 @@ import SectionCard from "components/SectionCard";
 import { PageContainer } from "components/elements/BattlecodeStyle";
 
 const ENVIRONMENT = `
-Maintaining a safe and inclusive environment for competitors is a top priority for Battlecode.
-Battlecode strictly follows [Chandigarh University's Policies](https://policies-procedures.mit.edu/) on responsible and ethical conduct.
+Maintaining a safe and inclusive environment for competitors is a top priority for CU Battlecode.
+CU Battlecode follows Chandigarh University's policies on responsible and ethical conduct.
 
-If someone makes you or anyone else feel unsafe or unwelcome, please report it to Teh Devs as soon as possible at [battlecode@mit.edu](mailto:battlecode@mit.edu).
+If someone makes you or anyone else feel unsafe or unwelcome, please report it to the CU Battlecode organizers (C-Square Club) as soon as possible.
 
 Harassment and other code of conduct violations reduce the value of the competition for everyone. People like you make our community a better place, and we want you to be happy here.
 `;
@@ -28,7 +28,7 @@ Intentionally exploiting bugs that compromise the fairness of scrimmages and tou
 const ACADEMIC_MISCONDUCT = `
 Academic misconduct is conduct by which a person misrepresents their academic accomplishments, or impedes others' opportunities of being judged fairly for their academic work. This includes but is not limited to plagiarism and knowingly allowing another person to represent your work as their own.
 
-Particularly, sharing bot code between teams falls under this clause, and is thus not allowed (even if no team ends up using the shared code in their final submission). Open-sourcing tools, such as visualizers or map makers, is, however, explicitly allowed. If anything in this policy is unclear, please reach out to us at [battlecode@mit.edu](mailto:battlecode@mit.edu).
+Particularly, sharing bot code between teams falls under this clause, and is thus not allowed (even if no team ends up using the shared code in their final submission). Open-sourcing tools, such as visualizers or map makers, is, however, explicitly allowed. If anything in this policy is unclear, please reach out to the CU Battlecode organizers.
 `;
 
 const CodeOfConduct: React.FC = () => (

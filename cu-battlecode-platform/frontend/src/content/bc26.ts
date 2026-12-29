@@ -8,7 +8,7 @@ import type {
 
 export const QUICKSTART: Partial<Record<QuickStartPageKey, string>> = {
   Overview: `
-This is the Battlecode 2026 contest website, which will be your main hub for all Battlecode-related things for the duration of the contest. For a general overview of what Battlecode is, visit [our landing page](https://battlecode.org/).
+This is the CU Battlecode 2026 contest website, which will be your main hub for all Battlecode-related things for the duration of the contest.
 
 *Deep beneath the abandoned dorms of Chandigarh University, thanks to a student letting their failed final project loose on campus, a robotic programmer society has formed. Like all developing societies, there is, of course, conflict. It is not chromatic, but it is dangerous. You have heard tales of many large, hungry robot bugs (someone else's failed project, probably) that are on the prowl for sustenance. As such, your society and a nearby society have formed an uneasy alliance.*
 
@@ -20,7 +20,7 @@ To participate in Battlecode, you need an account and a team. Each team can cons
 
 [Create an account](/register) on this website, and then go to the [team section](/bc26/my_team) to either create or join a team.
 
-If you need to rename your team for any reason, please reach out to Teh Devs on [Discord](https://discord.gg/N86mxkH) or at [battlecode@mit.edu](mailto:battlecode@mit.edu).
+If you need to rename your team for any reason, please reach out to the CU Battlecode organizers (C-Square Club).
 
 `,
 
@@ -140,9 +140,7 @@ If you make a new tool that could be useful to others, please post it in the [#o
 `,
   Lectures: `
 
-Battlecode 2026 will be holding lectures, where a dev will be going over possible strategy, coding up an example player, answering questions, etc. You do not have to be an Chandigarh University student to view our lectures, and they are open to everyone! The lectures are beginner-friendly and are stongly recommended for both newcomers and past participants.
-
-All lectures are streamed live on and later uploaded to [our YouTube page](https://www.youtube.com/@MITBattlecode).
+CU Battlecode 2026 will be holding workshops and lectures covering strategy, building an example player, and answering questions. These sessions are beginner-friendly and open to all Chandigarh University students.
 `,
 };
 
@@ -384,21 +382,7 @@ Please note that **all times on this page are in your current time zone**. Refer
 The tournament schedule will be released before the contest begins. Please check back later!
 `,
   Prizes: `
-- **Final Tournament Prizes:** Prizes will range from $5000 for 1st place to $500 for 16th place.
-- **Sprint Prizes:** Winner of each tournament will receive $250.
-- **High School Prizes:** Prizes will range from $600 to $200 for the top 3 teams.
-- **Chandigarh University Novice Prizes:** Prizes will range from $500 to $200 for the top 3 teams.\n\n
-
-- **Sponsor-Awarded Prizes**: Coming soon! \n\n
-
-
-- **Winning Team Prize:** This year, there is an additional Battlecode prize in addition to $$$ and Eternal Glory.
-Amplitude is offering all the members of this year's winning team Amplitude internships. That is right, winning Battlecode now guarantees you a career as well!
-*Offer details and fine print: Software engineering internship for summer of 2026 at Amplitude offices in San Francisco. You must be able to work in the US and relocate to San Francisco.
-If you aren't able to work in the US or can't relocate to San Francisco, we'll try to work with you but we can't guarantee a role.
-Most interns receive full time offers to join the Amplitude team at the end of the internship. More on Amplitude here: [https://amplitude.com/careers](https://amplitude.com/careers).*
-
-If you are an international participant, please note that [US export regulations](https://www.bis.doc.gov/index.php/policy-guidance/country-guidance/sanctioned-destinations) may restrict our ability to award prizes to students from certain countries.
+- **Prize details:** Prize pool and sponsor awards will be announced by the CU Battlecode organizers (C-Square Club).
     `,
   "Tournament Format": `
 Each match within a tournament will consist of at least 3 games, each on a different map, and the team that wins the most games will advance.
@@ -427,6 +411,6 @@ Additionally, tournament specific eligibility is listed below:
 - **High School Tournament:** Teams must **consist entirely of high school students**.
 - **Final Tournament:** Teams must have qualified via the US or International Qualifier. The final match of the Newbie and High School tournaments will also be played at the final tournament.
 
-Contact us on [Discord](https://discord.gg/N86mxkH) or at [battlecode@mit.edu](mailto:battlecode@mit.edu) if you are unsure of your eligibility.
+Contact the CU Battlecode organizers (C-Square Club) if you are unsure of your eligibility.
     `,
 };

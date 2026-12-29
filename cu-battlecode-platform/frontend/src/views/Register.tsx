@@ -55,7 +55,7 @@ const Register: React.FC = () => {
   return (
     <div className="flex h-screen flex-col items-center justify-center bg-gradient-to-tr from-cyan-200 to-cyan-700 p-2">
       <div className="flex flex-1 items-end text-center font-display text-5xl tracking-wide text-white sm:text-6xl">
-        BATTLECODE
+        BATTLECODE (CU)
       </div>
       <form
         onSubmit={(e) => {
@@ -76,7 +76,7 @@ const Register: React.FC = () => {
       >
         <Input
           required
-          placeholder="battlecode_player_6.9610"
+          placeholder="cu_battlecode_player"
           label="Username"
           errorMessage={errors.username?.message}
           {...register("username", { required: FIELD_REQUIRED_ERROR_MSG })}
@@ -101,7 +101,7 @@ const Register: React.FC = () => {
           <Input
             className="flex-grow basis-0"
             required
-            placeholder="Tim"
+            placeholder="Aarav"
             label="First name"
             errorMessage={errors.first_name?.message}
             {...register("first_name", { required: FIELD_REQUIRED_ERROR_MSG })}
@@ -109,7 +109,7 @@ const Register: React.FC = () => {
           <Input
             className="flex-grow basis-0"
             required
-            placeholder="Beaver"
+            placeholder="Sharma"
             label="Last name"
             errorMessage={errors.last_name?.message}
             {...register("last_name", { required: FIELD_REQUIRED_ERROR_MSG })}

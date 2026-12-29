@@ -385,7 +385,7 @@ class Local(Base):
     CORS_ALLOW_ALL_ORIGINS = True
 
     EMAIL_ENABLED = False
-    FRONTEND_ORIGIN = "http://localhost:3000"
+    FRONTEND_ORIGIN = "http://localhost:3001"
 
     LOGGING: dict[str, Any] = {
         **_LOGGING_COMMON,
