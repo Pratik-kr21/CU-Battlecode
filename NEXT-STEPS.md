@@ -11,17 +11,20 @@
 
 - **Phase 6 (Galaxy Backend Setup)**: The `galaxy` Django backend has been successfully configured using `docker-compose`. We bypassed the Python 3.14 system mismatch by running a local PostgreSQL and Django API inside `python:3.10-slim` containers. The API is successfully running on port 8000 and the database migrations have been successfully applied.
 
+- **Phase 7 (Galaxy Frontend Setup)**: The React/Vite frontend located in `cu-battlecode-platform/frontend` has been fully set up. We resolved port clashing by running the platform dashboard on port 3001, while keeping the game visualizer on port 3000. We also ran a rebranding script across all frontend views and TypeScript content files to fully transition the platform's text from "MIT Battlecode" to "Chandigarh University Battlecode" and updated the references from "Rats/Cats" to "Programmers/Bugs".
+
 ## WORKING
 - **Engine Build**: Java 25 compiles the core engine and example bots without fatal errors.
 - **Match Execution**: `gradlew headless` successfully runs a complete game and saves `.bc26` replay files.
 - **Visualizer**: Node/React-based client builds and runs via `npm run watch`.
-- **Platform API**: Django backend running successfully inside Docker on `localhost:8000` connected to PostgreSQL.
+- **Platform Backend**: Django API running successfully inside Docker on `localhost:8000` connected to PostgreSQL.
+- **Platform Frontend**: React Dashboard running successfully on `localhost:3001` and connects to backend.
 
 ## NOT WORKING
-- **Galaxy Components**: The frontend, Saturn workers, and Titan scanners have not been initialized yet.
+- **Galaxy Match Execution**: The Saturn workers and Titan scanners have not been initialized yet.
 
 ## REQUIRES HUMAN DECISION
 1. **Game Design**: We need to establish the basic mechanics and theme for the "CU Battlecode" variant.
 
 ## NEXT ACTION
-**Phase 7 (Galaxy Frontend Setup)**: Now that the Django API is running, we need to spin up the React/Vite frontend located in `cu-battlecode-platform/frontend` and connect it to the backend to get the visual dashboard running.
+**Phase 8 (Galaxy Match Execution Setup)**: Set up the Saturn compute cluster which compiles competitor bots and executes matches on the backend. Note: Saturn typically requires GCP secrets, so we will need to bypass this for local development.
