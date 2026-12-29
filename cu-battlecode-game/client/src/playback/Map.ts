@@ -170,7 +170,7 @@ export class CurrentMap {
                 if (cheese) {
                     renderUtils.renderCenteredImageOrLoadingIndicator(
                         ctx,
-                        getImageIfLoaded('icons/cheese_64x64.png'),
+                        getImageIfLoaded('icons/coffee_64x64.png'),
                         coords,
                         1.0
                     )
@@ -180,7 +180,7 @@ export class CurrentMap {
                 if (ratTrap) {
                     renderUtils.renderCenteredImageOrLoadingIndicator(
                         ctx,
-                        getImageIfLoaded('icons/rat_trap.png'),
+                        getImageIfLoaded('icons/programmer_trap.png'),
                         coords,
                         1.0
                     )
@@ -189,7 +189,7 @@ export class CurrentMap {
                 if (catTrap) {
                     renderUtils.renderCenteredImageOrLoadingIndicator(
                         ctx,
-                        getImageIfLoaded('icons/cat_trap.png'),
+                        getImageIfLoaded('icons/bug_trap.png'),
                         coords,
                         1.0
                     )
@@ -614,7 +614,7 @@ export class StaticMap {
         this.cheeseMines.forEach(({ x, y }) => {
             const coords = renderUtils.getRenderCoords(x, y, this.dimension)
 
-            const imgPath = `icons/cheese_mine.png`
+            const imgPath = `icons/coffee_mine.png`
             const cheeseMineImage = getImageIfLoaded(imgPath)
             renderUtils.renderCenteredImageOrLoadingIndicator(ctx, cheeseMineImage, coords, 1.0)
         })

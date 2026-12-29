@@ -16,7 +16,7 @@ const UnitsIcon: React.FC<UnitsIconProps> = (props: UnitsIconProps) => {
     const color = TEAM_COLOR_NAMES[props.teamIdx].toLowerCase()
     let imagePath: string = ''
     if (props.img == 'programmer') {
-        imagePath = `robots/${color}/rat_0_64x64.png`
+        imagePath = `robots/${color}/programmer_0_64x64.png`
     } else {
         imagePath = `icons/${props.img}.png`
     }
@@ -86,7 +86,7 @@ export const ResourceTable: React.FC<ResourceTableProps> = ({ map, teamStat, tea
             <div className="flex items-center w-full mt-2 mb-1 text-xs font-bold justify-around">
                 <div className="flex items-center w-[160px] ml-6">
                     <div className="w-[30px] h-[30px] mr-5">
-                        <img style={{ transform: 'scale(1.5)' }} src={imageSource(`icons/cheese_64x64.png`)} />
+                        <img style={{ transform: 'scale(1.5)' }} src={imageSource(`icons/coffee_64x64.png`)} />
                     </div>
                     <div>Amount:</div>
                     <div className="ml-1">
@@ -103,7 +103,7 @@ export const ResourceTable: React.FC<ResourceTableProps> = ({ map, teamStat, tea
             <div className="flex items-center w-full mt-2 mb-1 text-xs font-bold justify-around">
                 <div className="flex items-center w-[160px] ml-6">
                     <div className="w-[30px] h-[30px] mr-5">
-                        <img style={{ transform: 'scale(1.5)' }} src={imageSource(`robots/bug/cat_0.png`)} />
+                        <img style={{ transform: 'scale(1.5)' }} src={imageSource(`robots/cat/bug_0.png`)} />
                     </div>
                     <div>Damage:</div>
                     <div className="ml-1">
@@ -122,7 +122,7 @@ export const ResourceTable: React.FC<ResourceTableProps> = ({ map, teamStat, tea
                     <div className="w-[30px] h-[30px] mr-5">
                         <img
                             style={{ transform: 'scale(1.5)' }}
-                            src={imageSource(`robots/${teamName}/rat_king_64x64.png`)}
+                            src={imageSource(`robots/${teamName}/lead_programmer_64x64.png`)}
                         />
                     </div>
                     <div>Count:</div>
@@ -154,9 +154,9 @@ interface UnitsTableProps {
 export const UnitsTable: React.FC<UnitsTableProps> = ({ teamStat, teamIdx }) => {
     const columns: Array<[string, React.ReactElement]> = [
         ['Dirt', <UnitsIcon teamIdx={teamIdx} img="dirt" key="0" />],
-        ['Programmer Traps', <UnitsIcon teamIdx={teamIdx} img="rat_trap" key="1" />],
-        ['Bug Traps', <UnitsIcon teamIdx={teamIdx} img="cat_trap" key="2" />],
-        ['Baby Programmers', <UnitsIcon teamIdx={teamIdx} img="programmer" key="3" />]
+        ['Programmer Traps', <UnitsIcon teamIdx={teamIdx} img="programmer_trap" key="1" />],
+        ['Bug Traps', <UnitsIcon teamIdx={teamIdx} img="bug_trap" key="2" />],
+        ['Programmers', <UnitsIcon teamIdx={teamIdx} img="programmer" key="3" />]
     ]
 
     let data: [string, number[]][] = [['Count:', [0, 0, 0, 0]]]

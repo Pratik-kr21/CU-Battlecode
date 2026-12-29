@@ -750,10 +750,10 @@ export class Body {
         Object.setPrototypeOf(this, bodyClass.prototype)
 
         this.robotType = schema.RobotType.RAT_KING
-        this.robotName = `${this.team.colorName} Rat King`
+        this.robotName = `${this.team.colorName} Lead Programmer`
         this.size = 3
         const dir = this.direction
-        this.imgPath = `robots/${this.team.colorName.toLowerCase()}/rat_king_64x64.png`
+        this.imgPath = `robots/${this.team.colorName.toLowerCase()}/lead_programmer_64x64.png`
         this.populateDefaultValues()
     }
 }
@@ -788,56 +788,56 @@ export const BODY_DEFINITIONS: Record<schema.RobotType, typeof Body> = {
     },
 
     [schema.RobotType.RAT]: class Rat extends Body {
-        public robotName = 'Rat'
+        public robotName = 'Programmer'
 
         constructor(game: Game, pos: Vector, team: Team, id: number) {
             super(game, pos, team, id)
-            this.robotName = `${team.colorName} Rat`
+            this.robotName = `${team.colorName} Programmer`
             this.robotType = schema.RobotType.RAT
-            this.imgPath = `robots/${this.team.colorName.toLowerCase()}/rat_64x64.png`
+            this.imgPath = `robots/${this.team.colorName.toLowerCase()}/programmer_64x64.png`
             this.size = 1
             this.cheese = 0
         }
 
         public draw(match: Match, ctx: CanvasRenderingContext2D): void {
             const dir = this.direction
-            if (!this.textureOverride) this.imgPath = `robots/${this.team.colorName.toLowerCase()}/rat_${dir}_64x64.png`
+            if (!this.textureOverride) this.imgPath = `robots/${this.team.colorName.toLowerCase()}/programmer_${dir}_64x64.png`
             super.draw(match, ctx)
         }
     },
 
     [schema.RobotType.RAT_KING]: class RatKing extends Body {
-        public robotName = 'RatKing'
+        public robotName = 'LeadProgrammer'
 
         constructor(game: Game, pos: Vector, team: Team, id: number) {
             super(game, pos, team, id)
-            this.robotName = `${team.colorName} Rat King`
+            this.robotName = `${team.colorName} Lead Programmer`
             this.robotType = schema.RobotType.RAT_KING
-            this.imgPath = `robots/${this.team.colorName.toLowerCase()}/rat_king_64x64.png`
+            this.imgPath = `robots/${this.team.colorName.toLowerCase()}/lead_programmer_64x64.png`
             this.size = 3
         }
 
         public draw(match: Match, ctx: CanvasRenderingContext2D): void {
             const dir = this.direction
-            if (!this.textureOverride) this.imgPath = `robots/${this.team.colorName.toLowerCase()}/rat_king_64x64.png`
+            if (!this.textureOverride) this.imgPath = `robots/${this.team.colorName.toLowerCase()}/lead_programmer_64x64.png`
             super.draw(match, ctx)
         }
     },
 
     [schema.RobotType.CAT]: class Cat extends Body {
-        public robotName = 'Cat'
+        public robotName = 'Bug'
 
         constructor(game: Game, pos: Vector, team: Team, id: number) {
             super(game, pos, team, id)
-            this.robotName = 'Cat'
+            this.robotName = 'Bug'
             this.robotType = schema.RobotType.CAT
-            this.imgPath = `robots/cat/cat.png`
+            this.imgPath = `robots/cat/bug_0.png`
             this.size = 2
         }
 
         public draw(match: Match, ctx: CanvasRenderingContext2D): void {
             const dir = this.direction
-            if (!this.textureOverride) this.imgPath = `robots/cat/cat_${dir}.png`
+            if (!this.textureOverride) this.imgPath = `robots/cat/bug_${dir}.png`
             super.draw(match, ctx)
         }
     }

@@ -119,7 +119,7 @@ export const ACTION_DEFINITIONS: Record<schema.Action, typeof Action<ActionUnion
             //     coords.y - (2 + 4 * random2) * interpolationFactor + 8 * interpolationFactor * interpolationFactor - 0.5
             // ctx.fillText('nom', fontX, fontY)
             src.textureOverride = true
-            src.imgPath = `robots/cat/cat_feed_${src.direction}.png`// is reset in `finish`.
+            src.imgPath = `robots/cat/bug_feed_${src.direction}.png`// is reset in `finish`.
             // ctx.restore()
         }
 
@@ -332,7 +332,7 @@ export const ACTION_DEFINITIONS: Record<schema.Action, typeof Action<ActionUnion
             ctx.shadowColor = 'black'
             renderUtils.renderCenteredImageOrLoadingIndicator(
                 ctx,
-                getImageIfLoaded('icons/cheese_64x64.png'),
+                getImageIfLoaded('icons/coffee_64x64.png'),
                 coords,
                 size
             )
@@ -375,7 +375,7 @@ export const ACTION_DEFINITIONS: Record<schema.Action, typeof Action<ActionUnion
 
             const coords = renderUtils.getRenderCoords(currentX, currentY, match.map.dimension)
 
-            const cheeseImage = getImageIfLoaded('icons/cheese_64x64.png')
+            const cheeseImage = getImageIfLoaded('icons/coffee_64x64.png')
             if (cheeseImage) {
                 const size = 0.8
                 renderUtils.renderCenteredImageOrLoadingIndicator(ctx, cheeseImage, coords, size)
@@ -402,7 +402,7 @@ export const ACTION_DEFINITIONS: Record<schema.Action, typeof Action<ActionUnion
             
             const dir = body.direction
             body.textureOverride = true
-            body.imgPath = `robots/cat/cat_scratch_${dir}.png`
+            body.imgPath = `robots/cat/bug_scratch_${dir}.png`
             
             const reflected = body.pos.x < pos.x
 
@@ -449,13 +449,13 @@ export const ACTION_DEFINITIONS: Record<schema.Action, typeof Action<ActionUnion
             body.textureOverride = true
             let texture: string
             if (angle >= (7 * Math.PI) / 4 || angle <= Math.PI / 4) {
-                texture = 'robots/cat/cat_pounce_5.png'
+                texture = 'robots/cat/bug_pounce_5.png'
             } else if (angle > Math.PI / 4 && angle < (3 * Math.PI) / 4) {
-                texture = 'robots/cat/cat_pounce_7.png'
+                texture = 'robots/cat/bug_pounce_7.png'
             } else if (angle >= (3 * Math.PI) / 4 && angle <= (5 * Math.PI) / 4) {
-                texture = 'robots/cat/cat_pounce_1.png'
+                texture = 'robots/cat/bug_pounce_1.png'
             } else {
-                texture = 'robots/cat/cat_pounce_3.png'
+                texture = 'robots/cat/bug_pounce_3.png'
             }
             body.imgPath = texture
 
@@ -494,9 +494,9 @@ export const ACTION_DEFINITIONS: Record<schema.Action, typeof Action<ActionUnion
             const alpha = isEndpoint ? 1 : (factor < 0.5 ? factor : 1 - factor) * 2
             let imgPath: string
             if (this.actionData.isRatTrapType()) {
-                imgPath = 'icons/rat_trap.png'
+                imgPath = 'icons/programmer_trap.png'
             } else {
-                imgPath = 'icons/cat_trap.png'
+                imgPath = 'icons/bug_trap.png'
             }
 
             ctx.globalAlpha = alpha
@@ -694,7 +694,7 @@ export const ACTION_DEFINITIONS: Record<schema.Action, typeof Action<ActionUnion
             )
             renderUtils.renderCenteredImageOrLoadingIndicator(
                 ctx,
-                getImageIfLoaded('robots/squeak.png'),
+                getImageIfLoaded('robots/ping.png'),
                 renderCoords,
                 body.size
             )

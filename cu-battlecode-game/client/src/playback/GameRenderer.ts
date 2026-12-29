@@ -53,15 +53,15 @@ class GameRendererClass {
         topCanvas.oncontextmenu = (e) => e.preventDefault()
 
         // Preload all game images
-        loadImage('icons/cheese_64x64.png')
-        loadImage('icons/cheese_mine.png')
-        loadImage('robots/squeak.png')
+        loadImage('icons/coffee_64x64.png')
+        loadImage('icons/coffee_mine.png')
+        loadImage('robots/ping.png')
         loadImage('dirty.png')
         for (const color of TEAM_COLOR_NAMES) {
-            loadImage(`robots/${color.toLowerCase()}/rat_king_64x64.png`)
+            loadImage(`robots/${color.toLowerCase()}/lead_programmer_64x64.png`)
             for (let i = 0; i < 9; i++) {
-                loadImage(`robots/cat/cat_${i}.png`)
-                loadImage(`robots/${color.toLowerCase()}/rat_${i}_64x64.png`)
+                loadImage(`robots/cat/bug_${i}.png`)
+                loadImage(`robots/${color.toLowerCase()}/programmer_${i}_64x64.png`)
             }
         }
     }
